@@ -24,11 +24,18 @@ variable "config" {
     reverse_zone        = optional(string)
     guest_agent_timeout = optional(string, "15m")
     timeout_shutdown_vm = optional(number, "600")
+    on_boot             = optional(bool, true)
+    stop_on_destroy     = optional(bool, false)
     ready_check         = optional(bool, true)
     ready_port          = optional(number, 65535)
     ready_attempts      = optional(number, 60)
     ready_interval_ms   = optional(number, 5000)
     ready_timeout_ms    = optional(number, 3000)
+    startup = optional(object({
+      order      = optional(number, 3)
+      up_delay   = optional(number)
+      down_delay = optional(number)
+    }), {})
   })
 
   validation {

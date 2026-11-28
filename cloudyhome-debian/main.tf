@@ -111,10 +111,7 @@ resource "proxmox_virtual_environment_vm" "this" {
     }
   }
 
-  keyboard_layout     = var.config.keyboard_layout
-  on_boot             = true
-  stop_on_destroy     = false
-  timeout_shutdown_vm = var.config.timeout_shutdown_vm
+  keyboard_layout = var.config.keyboard_layout
 
   operating_system {
     type = "l26"
@@ -157,6 +154,16 @@ resource "proxmox_virtual_environment_vm" "this" {
 
   smbios {
     serial = "ds=nocloud-net;h=${var.config.name}"
+  }
+
+  on_boot             = var.config.on_boot
+  stop_on_destroy     = var.config.stop_on_destroy
+  timeout_shutdown_vm = var.config.timeout_shutdown_vm
+
+  startup {
+    order      = var.config.startup.order
+    up_delay   = var.config.startup.up_delay
+    down_delay = coalesce(var.config.startup.down_delay, var.config.timeout_shutdown_vm)
   }
 
   lifecycle {
