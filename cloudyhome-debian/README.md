@@ -53,6 +53,10 @@ Debian VM on Proxmox, configured by cloud-init, plus a Keycloak client for SSH h
 | `tags`                | Extra tags; `packer-debian` is always set. | `[]` |
 | `create_dns_record`   | Create the A record in `searchdomain` and the PTR record in `reverse_zone`. | `true` |
 | `reverse_zone`        | Existing `in-addr.arpa` zone that holds the VM address, e.g. `2.0.192.in-addr.arpa`. | required with `create_dns_record` |
+| `on_boot`             | Start the VM when the node boots. | `true` |
+| `stop_on_destroy`     | Force stop instead of shutdown when destroying the VM. | `false` |
+| `timeout_shutdown_vm` | Seconds OpenTofu waits for a shutdown it triggers itself (destroy, changes that need a restart). | `600` |
+| `startup.order`, `startup.up_delay`, `startup.down_delay` | Boot order; seconds before the next VM in order starts; seconds to wait for this VM to shut down when the node stops. | `3`, no delay, `timeout_shutdown_vm` |
 | `guest_agent_timeout` | How long to wait for the guest agent to report an IPv4 address. | `15m` |
 | `ready_check`         | Poll the image readiness endpoint after creation. | `true` |
 | `ready_port`          | Port of the image readiness endpoint. | `65535` |
