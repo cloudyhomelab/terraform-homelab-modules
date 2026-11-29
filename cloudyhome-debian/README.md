@@ -5,6 +5,7 @@ Debian VM on Proxmox, configured by cloud-init, plus a Keycloak client for SSH h
 ## Prerequisites
 
 - The disk image is on a storage of `config.node` as content type `iso` or `import`; the VM disk goes on `local-lvm` and the cloud-init snippets on `local` (snippets content enabled).
+- With `bios = "ovmf"`, the image boots via UEFI.
 - The image ships `qemu-guest-agent`, and the `ssh-keysign` host-certificate client used by the default user cloud-init template.
 - The `proxmox`, `keycloak` and `dns` providers are configured by the caller.
 

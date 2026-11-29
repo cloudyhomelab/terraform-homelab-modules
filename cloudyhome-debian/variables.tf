@@ -64,6 +64,11 @@ variable "config" {
   }
 
   validation {
+    condition     = contains(["seabios", "ovmf"], var.config.bios)
+    error_message = "config.bios must be seabios or ovmf."
+  }
+
+  validation {
     condition     = trimspace(var.config.bridge) != ""
     error_message = "config.bridge must name an existing bridge or SDN VNet."
   }
