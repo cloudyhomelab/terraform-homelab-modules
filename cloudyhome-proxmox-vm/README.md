@@ -1,6 +1,6 @@
-# cloudyhome-debian
+# cloudyhome-proxmox-vm
 
-Debian VM on Proxmox, configured by cloud-init, plus a Keycloak client for SSH host-certificate signing and optional DNS A and PTR records.
+Proxmox VM from a cloud image, configured by cloud-init, plus a Keycloak client for SSH host-certificate signing and optional DNS A and PTR records.
 
 ## Prerequisites
 
@@ -94,8 +94,8 @@ With `ready_check`, outputs are available once the readiness check passes.
 ## Usage
 
 ```hcl
-module "debian" {
-  source = "git::https://github.com/cloudyhomelab/terraform-homelab-modules.git//cloudyhome-debian?ref=main"
+module "vm" {
+  source = "git::https://github.com/cloudyhomelab/terraform-homelab-modules.git//cloudyhome-proxmox-vm?ref=main"
 
   image = { file_name = "debian-runner-20261012-0837.qcow2" }
 
