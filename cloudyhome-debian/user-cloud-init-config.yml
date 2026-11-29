@@ -9,8 +9,7 @@ timezone: ${config.timezone}
 users:
   - name: ${config.username}
     uid: ${config.user_id}
-    groups:
-      - sudo
+    groups: ${jsonencode(config.user_groups)}
     shell: /bin/bash
     lock_passwd: true
     sudo: ALL=(ALL) NOPASSWD:ALL
