@@ -133,6 +133,15 @@ resource "proxmox_virtual_environment_vm" "this" {
 
   scsi_hardware = "virtio-scsi-single"
 
+  dynamic "efi_disk" {
+    for_each = var.config.bios == "ovmf" ? [1] : []
+    content {
+      datastore_id = "local-lvm"
+      file_format  = "raw"
+      type         = "4m"
+    }
+  }
+
   disk {
     datastore_id = "local-lvm"
     file_id      = local.image_is_import ? null : data.proxmox_file.this.id
