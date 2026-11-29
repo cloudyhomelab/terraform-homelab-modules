@@ -19,10 +19,6 @@ disable_root: true
 ssh_deletekeys: true
 ssh_genkeytypes: [ed25519]
 
-manage_resolv_conf: true
-resolv_conf:
-  searchdomains: [${config.searchdomain}]
-
 write_files:
   - path: /etc/homelab/age.key
     owner: root:root
@@ -43,7 +39,5 @@ write_files:
         principal: ${fqdn}
 
 runcmd:
-  - systemctl daemon-reload
   - groupmod -g ${config.user_id} ${config.username}
   - systemctl enable --now qemu-guest-agent
-  - echo "debian done" >> /tmp/cloud-config.done
