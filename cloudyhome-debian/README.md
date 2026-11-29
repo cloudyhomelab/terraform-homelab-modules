@@ -44,6 +44,7 @@ Debian VM on Proxmox, configured by cloud-init, plus a Keycloak client for SSH h
 | `dns_addresses`       | Static DNS servers, one or two. | `[]` |
 | `timezone`            | Guest time zone. | required |
 | `username`, `user_id` | Login user with passwordless sudo, and its UID and GID. | required |
+| `user_groups`         | Supplementary groups of the login user. | `[]` |
 | `vmid`                | VM ID; `null` lets Proxmox assign one. | `null` |
 | `description`         | VM description. | `""` |
 | `bios`                | `seabios` or `ovmf`. | `seabios` |
@@ -51,7 +52,7 @@ Debian VM on Proxmox, configured by cloud-init, plus a Keycloak client for SSH h
 | `memory`              | Memory in MiB. | `2048` |
 | `disk_size`           | Disk size in GiB. | `10` |
 | `keyboard_layout`     | Console keyboard layout. | `en-us` |
-| `tags`                | Extra tags; `packer-debian` is always set. | `[]` |
+| `tags`                | Extra tags; `cloudyhome` is always set. | `[]` |
 | `create_dns_record`   | Create the A record in `searchdomain` and the PTR record in `reverse_zone`. | `true` |
 | `reverse_zone`        | Existing `in-addr.arpa` zone that holds the VM address, e.g. `2.0.192.in-addr.arpa`. | required with `create_dns_record` |
 | `on_boot`             | Start the VM when the node boots. | `true` |

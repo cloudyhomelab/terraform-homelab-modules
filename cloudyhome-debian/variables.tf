@@ -19,6 +19,7 @@ variable "config" {
     keyboard_layout     = optional(string, "en-us")
     username            = string
     user_id             = number
+    user_groups         = optional(set(string), [])
     tags                = optional(set(string), [])
     create_dns_record   = optional(bool, true)
     reverse_zone        = optional(string)

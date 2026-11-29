@@ -16,7 +16,7 @@ locals {
   fqdn = "${var.config.name}.${var.config.searchdomain}"
   tags = toset(
     concat(
-      ["packer-debian"],
+      ["cloudyhome"],
       tolist(try(var.config.tags, []))
     )
   )
