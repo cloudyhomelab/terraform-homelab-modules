@@ -19,6 +19,7 @@ locals {
   ]
 
   # Null unless listed exactly once; the output preconditions report that before any value is read
-  entry   = try(one(local.matches), null)
-  storage = coalesce(try(local.entry.STORAGE, null), [])
+  entry    = try(one(local.matches), null)
+  storage  = coalesce(try(local.entry.STORAGE, null), [])
+  services = coalesce(try(local.entry.SERVICES, null), [])
 }

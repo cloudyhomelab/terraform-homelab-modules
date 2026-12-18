@@ -47,3 +47,18 @@ output "storage" {
     error_message = "${data.http.index.url}: image version ${var.image_version} has a STORAGE entry without a non-empty app and dataset."
   }
 }
+
+output "services" {
+  description = "Names of the services the image version runs, from its SERVICES; empty when it declares none."
+  value       = [for service in local.services : service]
+
+  precondition {
+    condition     = length(local.matches) == 1
+    error_message = "${data.http.index.url} lists image version ${var.image_version} ${length(local.matches)} times instead of once."
+  }
+
+  precondition {
+    condition     = alltrue([for service in local.services : try(trimspace(service) != "", false)])
+    error_message = "${data.http.index.url}: image version ${var.image_version} has a SERVICES entry that is not a non-empty name."
+  }
+}
